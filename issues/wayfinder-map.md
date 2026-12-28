@@ -81,6 +81,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Generate issues README index](tickets/033-generate-issues-index.md): `uv run issues-index` (`utils/src/agent_reflection_lab/issues_index.py`) regenerates `issues/README.md` from ticket front-matter.
 - [Write GLOSSARY.md for the lab](tickets/034-write-glossary.md): root `GLOSSARY.md` defines 12 terms (skill, mode, tool, case, dispatch, frontier, etc.) from repo usage.
 - [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md): `AGENTS.md` points at README, GLOSSARY, MODEL-PROFILES, the wayfinder map, and the `log-extract`/`budget-check` commands; budget-check ok (56 with baseline 50).
+- [Refresh README after v0.1 artifacts](tickets/036-refresh-readme-after-v0-1.md): README now presents all shipped artifacts as done; 77 links verified.
 
 ## Not yet specified
 

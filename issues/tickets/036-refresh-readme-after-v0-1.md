@@ -1,14 +1,14 @@
 ---
 id: 036
 title: Refresh README after v0.1 artifacts
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: []
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-28
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -32,3 +32,21 @@ Acceptance:
 
 - [`issues/tickets/032-verify-walkable-demo.md`](032-verify-walkable-demo.md) `## Resolution` defect 1 (condition 4 FAIL).
 - [`README.md`](../../README.md) current Roadmap and Directory map.
+
+## Resolution
+
+Refreshed [`README.md`](../../README.md) (77 Markdown links, all resolve) so every shipped v0.1 artifact is presented as done and no stale "Planned / does not exist yet" claim remains.
+
+### Defects fixed (ticket 032, condition 4)
+
+- **Roadmap rows 025–029, 030, 031 updated from `Planned` to `Done`**, with direct links to the artifacts: six [`skills/*/SKILL.md`](../../skills/) (including case-0001's `mode-fit`), four [`modes/*/MODE.md`](../../modes/), the portability tagging in [`skill-portability`](../../skills/skill-portability/SKILL.md), five [`scenarios/*.md`](../../scenarios/), and worked case [`logs/0001-mode-conflict-handoff.md`](../../logs/0001-mode-conflict-handoff.md). Added done rows for `GLOSSARY.md` ([ticket 034](034-write-glossary.md)), `AGENTS.md` ([ticket 035](035-add-agents-md.md)), and the `issues-index` tool ([ticket 033](033-generate-issues-index.md)); tool row now names all three schemas.
+- **Directory map stale notes removed**: `skills/`, `modes/`, `scenarios/` are now linked as shipped directories with their counts (6 skills, 4 modes, 5 scenarios); `tools/` row includes [`issues-index.json`](../../tools/issues-index.json).
+- **Loop step 5 fixed**: the planned-corpus sentence is gone; step 5 now points at the shipped [`scenarios/`](../../scenarios/) seed corpus. Step 3 links the worked case; Roadmap links open follow-ups [ticket 037](037-case-0001-reproducibility.md) and [ticket 038](038-run-case-0001-replay.md) honestly without claiming they are done.
+- **Where things live**: added [`GLOSSARY.md`](../../GLOSSARY.md); [`AGENTS.md`](../../AGENTS.md) already listed.
+
+### Verification
+
+- `uv run python tmp/verify_readme_036.py` -> total links: 77, all links OK.
+- `uv run budget-check README.md` -> verdict `ok` (total 13, headroom 137, ceiling 150).
+- Ticket statuses cross-checked against ticket front-matter: 025–033, 034, 035, 031 closed; 037, 038 open and only referenced as open follow-ups.
+- Goals (five) and loop steps (five) remain intact and readable from the README alone.
