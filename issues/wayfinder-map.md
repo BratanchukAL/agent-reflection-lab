@@ -78,7 +78,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 ## Out of scope
 
 - **Harness portability** (Cursor / Claude Code / Codex / OpenCode variants of one skill) — ruled out when the destination was narrowed to *model* portability. Revisit as a fresh effort if a second harness is actually adopted.
-- **Building the LangGraph/LangChain harness** — research only here (ticket 019); construction would swallow the v0.1 deliverable list.
+- **Building the LangGraph/LangChain harness** — research only here (ticket 019); construction would swallow the v0.1 deliverable list. Planned as a fresh **v0.2** wayfinder effort, charted only after ticket 032 (Verify the walkable demo) closes, so the harness map builds on the finished playbook and model-profile formats.
 - **Fixing and deduplicating the root `skills/` mirror** — resolved by a naming/boundary rule (ticket 022) instead of a cleanup. Cleanup only pays off if `skills/` proves load-bearing.
 - **Full eval harness with scoring automation** — a per-change checklist plus replayable playbooks is the v0.1 bar.
 - **Contribution process** (CODE_OF_CONDUCT, PR templates, CI, release automation) — public-quality writing, single-maintainer workflow.
