@@ -10,7 +10,6 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 
 | id | ticket | type | claimed | question |
 |---|---|---|---|---|
-| 037 | [Make worked case 0001 reproducible for a fresh reader](tickets/037-case-0001-reproducibility.md) | task | unclaimed | `logs/0001-mode-conflict-handoff.md` cites segments from `logs/roo_task_dec-13-2026_2-44-15-pm.md`, but `logs/.gitignore` ignores `roo*.md`, so the transcript is absent from a fresh clone. |
 | 038 | [Exercise case 0001 replay](tickets/038-run-case-0001-replay.md) | task | unclaimed | Case 0001 records `replay: not_run` and `status: draft`; the lab's loop includes measuring the dispatched artifact via a scenario/replay (`skills/eval-scenario-runner/SKILL.md`). |
 
 ## Blocked — open, waiting
@@ -57,3 +56,4 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 - [Write GLOSSARY.md for the lab](tickets/034-write-glossary.md): Created `GLOSSARY.md` at repo root with 12 terms defined in one or two sentences each, grounded in the repository's actual artifacts and closed decisions (002…
 - [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md): Updated `AGENTS.md` at repo root per the ticket's Content list and `skills/agent-md-authoring`: 30 lines, pointers only, English.
 - [Refresh README after v0.1 artifacts](tickets/036-refresh-readme-after-v0-1.md): Refreshed `README.md` (77 Markdown links, all resolve) so every shipped v0.1 artifact is presented as done and no stale "Planned / does not exist yet" claim…
+- [Make worked case 0001 reproducible for a fresh reader](tickets/037-case-0001-reproducibility.md): Chosen option: commit a reduced transcript fixture — `logs/fixtures/0001-cited-segments.md`, documented in `logs/fixtures/README.md` and linked from the case's…

@@ -19,9 +19,11 @@ status: draft
 
 ## Transcript pointer
 
-Raw transcript: `logs/roo_task_dec-13-2026_2-44-15-pm.md` (23,227 scanned lines, 423 segments, 84 tool calls, 1 error result, 86 environment blocks; the only `logs/roo*.md` transcript available at ticket time).
+Raw transcript: `logs/roo_task_dec-13-2026_2-44-15-pm.md` (23,227 scanned lines, 423 segments, 84 tool calls, 1 error result, 86 environment blocks; the only `logs/roo*.md` transcript available at ticket time; ignored by `logs/.gitignore` rule `roo*.md` and not present in a fresh clone — ticket 037).
 
-Evidence segments, all reconstructible with `uv run log-extract logs/roo_task_dec-13-2026_2-44-15-pm.md --slice <id>`:
+Committed evidence fixture: [`logs/fixtures/0001-cited-segments.md`](fixtures/0001-cited-segments.md) — all 423 segments in original order (1,760 lines), cited segments verbatim except the original absolute repository path redacted to `<repo-root>`; see [`logs/fixtures/README.md`](fixtures/README.md). A fresh clone verifies the cited segments without the raw transcript via `uv run log-extract logs/fixtures/0001-cited-segments.md --slice <id>`; the raw transcript's own slices match the fixture one-to-one for every cited id.
+
+Evidence segments, all reconstructible with `uv run log-extract logs/fixtures/0001-cited-segments.md --slice <id>` (or `logs/roo_task_dec-13-2026_2-44-15-pm.md` where the raw transcript is available):
 
 - `S001`, `S002` — user command invoking `subagent-driven-development` on `plans/2026-12-09-ocr-integration`; environment shows the session starts in an Orchestrator mode.
 - `S003`, `S004` — the agent loads `subagent-driven-development` via the `skill` tool; result `S006` is `ok`.
