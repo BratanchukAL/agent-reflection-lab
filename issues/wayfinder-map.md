@@ -77,6 +77,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Author eval-scenario-runner skill and seed corpus](tickets/029-author-eval-scenario-runner.md): `skills/eval-scenario-runner/SKILL.md` plus five seed scenarios under `scenarios/`; budget-check ok (25 instructions).
 - [Author the four modes](tickets/030-author-modes.md): `modes/{research,architect,reviewer,debugger}/MODE.md` follow the mode template; budget-check ok (5–7 instructions each).
 - [Produce worked case 0001](tickets/031-produce-worked-case-0001.md): `logs/0001-mode-conflict-handoff.md` from the roo transcript; dispatch `output: skill` → `skills/mode-fit/SKILL.md`; budget-check ok (9 instructions).
+- [Verify the walkable demo](tickets/032-verify-walkable-demo.md): inventory and budget PASS; README sufficiency and case reproducibility FAIL — stale README, gitignored transcript, replay not run.
 
 ## Not yet specified
 
