@@ -72,6 +72,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Seed MODEL-PROFILES.md](tickets/024-seed-model-profiles.md): one row seeded for deepseek-v4.1-flash (measured), two unmeasured placeholders; unknowns marked `unknown`.
 - [Author session-retro skill](tickets/025-author-session-retro.md): `skills/session-retro/SKILL.md` derived from upstream retro, adds log-extract entry, model-profile and budget dimensions, dispatch rule; budget-check ok (18 instructions).
 - [Author context-budget skill](tickets/026-author-context-budget.md): `skills/context-budget/SKILL.md` covers the instruction ceiling and the subtraction test; budget-check ok (25 instructions).
+- [Author agent-md-authoring skill](tickets/027-author-agent-md-authoring.md): `skills/agent-md-authoring/SKILL.md` covers steering-file principles, the navigation-pointer pattern, and the five-check review; budget-check ok (23 instructions).
 
 ## Not yet specified
 
