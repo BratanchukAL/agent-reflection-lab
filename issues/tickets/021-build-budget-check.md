@@ -1,14 +1,14 @@
 ---
 id: 021
 title: Build tools/budget-check
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: []
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -39,4 +39,29 @@ Explicitly out of scope: rewriting files, per-vendor threshold tables, semantic 
 - Flags a lean 30-instruction fixture as `ok`.
 - `--verbose` lists exactly the lines that produced the count.
 - `--ceiling` changes the verdict without code edits.
+- No third-party imports.
+
+## Resolution
+
+`tools/budget-check` is implemented: single-file Python, standard library only (`argparse`, `re`, `sys`, `pathlib`).
+
+```
+uv run python tools/budget-check <path> [--ceiling 150] [--baseline 50] [--agents AGENTS.md] [--verbose]
+```
+
+**Heuristics (documented in the script header).**
+
+- **Tokens:** `chars // 4`, an estimate, not a tokenizer.
+- **Instruction-like units:** numbered list items; bullet items with a modal verb (`must`, `should`, `shall`, `always`, `never`, `do not`, `don't`, `need to`, `required`, `prefer`, `ensure`) or an imperative first word; each sentence of the front-matter `description`. Fenced code blocks are ignored.
+- **Overhead:** `--baseline` (default 50, the approximate Claude Code floor from `logs/instructions.md`) plus the counted instructions of `--agents PATH` when given.
+- **Verdict:** `over` when `instructions + overhead > ceiling`; `near` when headroom is ≤ 20% of the ceiling; otherwise `ok`. Exit 1 if any file is `over`, 0 otherwise, 2 on usage errors.
+- **Report:** per-file table (instructions, overhead, total, headroom, verdict, `tokens~`) plus top-5 contributing lines; `--verbose` lists every counted line.
+
+**Acceptance evidence** (fixtures in `./tmp`, not committed):
+
+- 300 numbered instructions → reported `over` (301 with the description sentence, total 351, exit 1).
+- 30 numbered instructions → `ok` (31 counted, total 81, exit 0).
+- `--verbose` lists exactly the 31 counted lines.
+- `--ceiling 60` flips the lean fixture to `over` with no code edit (exit 1).
+- `--agents AGENTS.md` adds 7 to overhead (57); directory input scans every `*.md` recursively.
 - No third-party imports.

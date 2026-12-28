@@ -10,7 +10,6 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter.
 
 | id | ticket | type |
 |---|---|---|
-| 021 | [Build tools/budget-check](tickets/021-build-budget-check.md) | task |
 | 022 | [Author the templates](tickets/022-author-templates.md) | task |
 | 024 | [Seed MODEL-PROFILES.md](tickets/024-seed-model-profiles.md) | task |
 | 033 | [Generate issues README index](tickets/033-generate-issues-index.md) | task |
@@ -22,13 +21,13 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter.
 |---|---|---|
 | 023 | [Rewrite README with Goals Roadmap and loop](tickets/023-rewrite-readme.md) | Author the templates; Seed MODEL-PROFILES.md |
 | 025 | [Author session-retro skill](tickets/025-author-session-retro.md) | Author the templates; Seed MODEL-PROFILES.md |
-| 026 | [Author context-budget skill](tickets/026-author-context-budget.md) | Build tools/budget-check; Author the templates |
+| 026 | [Author context-budget skill](tickets/026-author-context-budget.md) | Author the templates |
 | 027 | [Author agent-md-authoring skill](tickets/027-author-agent-md-authoring.md) | Author the templates |
 | 028 | [Author skill-portability skill](tickets/028-author-skill-portability.md) | Seed MODEL-PROFILES.md |
 | 029 | [Author eval-scenario-runner skill and seed corpus](tickets/029-author-eval-scenario-runner.md) | Author the templates; Seed MODEL-PROFILES.md |
 | 030 | [Author the four modes](tickets/030-author-modes.md) | Author the templates |
-| 031 | [Produce worked case 0001](tickets/031-produce-worked-case-0001.md) | Author session-retro skill; Build tools/budget-check |
-| 032 | [Verify the walkable demo](tickets/032-verify-walkable-demo.md) | Build tools/budget-check; Author the templates; Rewrite README with Goals Roadmap and loop; Seed MODEL-PROFILES.md; Author session-retro skill; Author context-budget skill; Author agent-md-authoring skill; Author skill-portability skill; Author eval-scenario-runner skill and seed corpus; Author the four modes; Produce worked case 0001 |
+| 031 | [Produce worked case 0001](tickets/031-produce-worked-case-0001.md) | Author session-retro skill |
+| 032 | [Verify the walkable demo](tickets/032-verify-walkable-demo.md) | Author the templates; Rewrite README with Goals Roadmap and loop; Seed MODEL-PROFILES.md; Author session-retro skill; Author context-budget skill; Author agent-md-authoring skill; Author skill-portability skill; Author eval-scenario-runner skill and seed corpus; Author the four modes; Produce worked case 0001 |
 | 035 | [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md) | Rewrite README with Goals Roadmap and loop; Write GLOSSARY.md for the lab |
 
 ## Closed — decisions so far
@@ -53,3 +52,4 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter.
 - [Done means a walkable demo](tickets/018-done-definition.md): inventory, case 0001, clean budget, README sufficiency.
 - [Research harness build vs reuse](tickets/019-research-harness-build-vs-reuse.md): LangGraph/LangChain + local Ollama models later; v0.1 manual.
 - [Build tools/log-extract](tickets/020-build-log-extract.md): stdlib-only segmenter/indexer; 272-line index, byte-exact slices.
+- [Build tools/budget-check](tickets/021-build-budget-check.md): stdlib-only instruction counter; configurable ceiling, verbose audit trail.
