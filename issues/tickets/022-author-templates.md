@@ -1,14 +1,14 @@
 ---
 id: 022
 title: Author the templates
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: []
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -36,3 +36,21 @@ Cross-cutting rules for all four:
 - Each is under ~80 lines.
 - `tools/budget-check` reports `ok` on `skill-template/SKILL.md` and `mode-template/MODE.md` (once ticket 021 lands; otherwise count by hand and record the number).
 - A stranger can fill one in without opening another file.
+
+## Resolution
+
+All four templates exist under `templates/`:
+
+- `templates/reflection.md` — YAML front-matter with every schema key from ticket 007, an inline comment saying to copy it into `logs/NNNN-slug.md`, then the five body sections (transcript pointer, observations, evidence, decision rationale, open questions). 42 lines.
+- `templates/skill-template/SKILL.md` — front-matter `name`, `description`, `models`, `origin`; body: purpose (for / not for), when to use, steps, boundaries, references.
+- `templates/mode-template/MODE.md` — front-matter `name`, `description`, `skills`, `tools`, `prohibitions`; body: stance with the one-line justification, responsibilities, must-not, handoff.
+- `templates/scenario.md` — front-matter `id`, `model_profile`, `objective`; body: prompt, setup, checks (observable yes/no), failure signals.
+
+All four state what they are for and not for, use angle-bracket placeholders only, and are in English (ticket 014). Each is under 80 lines.
+
+`budget-check` evidence (`uv run budget-check <file>`):
+
+- `templates/skill-template/SKILL.md`: 5 instructions, total 5, verdict `ok` (headroom 145).
+- `templates/mode-template/MODE.md`: 1 instruction, total 1, verdict `ok` (headroom 149).
+
+Templates are scaffolding, not shipping artifacts: the instruction count is the placeholder skeleton, and passes comfortably.

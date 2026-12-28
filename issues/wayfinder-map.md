@@ -67,6 +67,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Research harness build vs reuse](tickets/019-research-harness-build-vs-reuse.md): build on LangGraph/LangChain + local Ollama models in a later effort; v0.1 stays manual and adapter-ready.
 - [Build tools/log-extract](tickets/020-build-log-extract.md): stdlib-only streaming segmenter/indexer with `--index` (272 lines on the 23k reference) and byte-exact `--slice`.
 - [Build tools/budget-check](tickets/021-build-budget-check.md): stdlib-only estimator counting numbered/bullet/description rules plus harness overhead against a `--ceiling`, with `--verbose` audit trail.
+- [Author the templates](tickets/022-author-templates.md): `templates/reflection.md`, `skill-template/SKILL.md`, `mode-template/MODE.md`, `scenario.md`; all four pass `budget-check` (`ok`).
 
 ## Not yet specified
 
