@@ -64,6 +64,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Profile seeding](tickets/016-profile-seeding.md): only models actually being run; unknown fields marked `unknown`, never guessed.
 - [Dispatch rule and output field](tickets/017-dispatch-rule.md): tool → skill → mode → none, tested in that order, recorded per case.
 - [Done means a walkable demo](tickets/018-done-definition.md): all deliverables exist, case 0001 walks the loop, budget-check passes, README alone suffices.
+- [Research harness build vs reuse](tickets/019-research-harness-build-vs-reuse.md): build on LangGraph/LangChain + local Ollama models in a later effort; v0.1 stays manual and adapter-ready.
 
 ## Not yet specified
 

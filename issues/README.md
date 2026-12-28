@@ -10,7 +10,6 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter.
 
 | id | ticket | type |
 |---|---|---|
-| 019 | [Research harness build vs reuse](tickets/019-research-harness-build-vs-reuse.md) | research |
 | 020 | [Build tools/log-extract](tickets/020-build-log-extract.md) | task |
 | 021 | [Build tools/budget-check](tickets/021-build-budget-check.md) | task |
 | 022 | [Author the templates](tickets/022-author-templates.md) | task |
@@ -30,7 +29,7 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter.
 | 029 | [Author eval-scenario-runner skill and seed corpus](tickets/029-author-eval-scenario-runner.md) | Author the templates; Seed MODEL-PROFILES.md |
 | 030 | [Author the four modes](tickets/030-author-modes.md) | Author the templates |
 | 031 | [Produce worked case 0001](tickets/031-produce-worked-case-0001.md) | Build tools/log-extract; Author session-retro skill; Build tools/budget-check |
-| 032 | [Verify the walkable demo](tickets/032-verify-walkable-demo.md) | Research harness build vs reuse; Build tools/budget-check; Author the templates; Rewrite README with Goals Roadmap and loop; Seed MODEL-PROFILES.md; Author session-retro skill; Author context-budget skill; Author agent-md-authoring skill; Author skill-portability skill; Author eval-scenario-runner skill and seed corpus; Author the four modes; Produce worked case 0001 |
+| 032 | [Verify the walkable demo](tickets/032-verify-walkable-demo.md) | Build tools/budget-check; Author the templates; Rewrite README with Goals Roadmap and loop; Seed MODEL-PROFILES.md; Author session-retro skill; Author context-budget skill; Author agent-md-authoring skill; Author skill-portability skill; Author eval-scenario-runner skill and seed corpus; Author the four modes; Produce worked case 0001 |
 | 035 | [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md) | Rewrite README with Goals Roadmap and loop; Write GLOSSARY.md for the lab |
 
 ## Closed — decisions so far
@@ -53,3 +52,4 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter.
 - [Profile seeding](tickets/016-profile-seeding.md): only models actually run; `unknown` is honest.
 - [Dispatch rule and output field](tickets/017-dispatch-rule.md): tool, then skill, then mode, then none.
 - [Done means a walkable demo](tickets/018-done-definition.md): inventory, case 0001, clean budget, README sufficiency.
+- [Research harness build vs reuse](tickets/019-research-harness-build-vs-reuse.md): LangGraph/LangChain + local Ollama models later; v0.1 manual.
