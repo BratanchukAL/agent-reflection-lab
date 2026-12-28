@@ -1,14 +1,14 @@
 ---
 id: 028
 title: Author skill-portability skill
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: [024]
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -37,3 +37,25 @@ This is **model** portability only (ticket 002). Harness portability is out of s
 - The four model-class dimensions each have a concrete authoring consequence, not a description.
 - A degradation rule exists that tells the agent to stop rather than improvise.
 - The model-only scope is stated explicitly and harness portability is named as out of scope.
+
+## Resolution
+
+Authored [`skills/skill-portability/SKILL.md`](skills/skill-portability/SKILL.md) in English (ticket 014), following [`templates/skill-template/SKILL.md`](templates/skill-template/SKILL.md).
+
+Content covers all four required areas:
+
+1. **The `models:` front-matter line** — shown exactly as `models: [deepseek-v4.1-flash]`, referencing profile keys in [`MODEL-PROFILES.md`](MODEL-PROFILES.md); stated as a pointer, not a compatibility matrix.
+2. **Four model-class dimensions with concrete authoring consequences**:
+   - Context size — state minimum context and offer a chunked path (index then slice).
+   - Parameter class — fewer, sharper steps with explicit examples for small/unknown models; abstract rules for frontier thinking models.
+   - Tool-calling reliability — declare parallel/nested dependencies and give a sequential fallback when `tool_calling` is `degraded` or `unknown`.
+   - Vendor behaviour — keep critical rules at start/end and state expected output shape explicitly.
+3. **Degradation rules** — state the minimum viable subset of steps, mark optional steps, and **stop and report a missing required capability rather than improvise**.
+4. **Honesty rule** — never tag a model the skill has not actually been exercised on; a tag against an `unknown` profile is a test request, not a claim; never guess profile fields.
+
+Scope boundary: model portability only; harness portability is named as explicitly out of scope in the skill body and boundaries (ticket 002). Sibling links: [`skills/context-budget/SKILL.md`](skills/context-budget/SKILL.md), [`skills/agent-md-authoring/SKILL.md`](skills/agent-md-authoring/SKILL.md), [`skills/session-retro/SKILL.md`](skills/session-retro/SKILL.md).
+
+`budget-check` evidence (`uv run budget-check skills/skill-portability/SKILL.md`):
+
+- `skills/skill-portability/SKILL.md`: 13 instructions, total 13, headroom 137, verdict `ok` (ceiling 150, baseline 0).
+- With harness baseline 50: total 63, headroom 87, verdict `ok`.
