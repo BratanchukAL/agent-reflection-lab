@@ -1,14 +1,14 @@
 ---
 id: 025
 title: Author session-retro skill
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: [020, 022, 024]
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -41,3 +41,24 @@ Do not copy the file wholesale. The value is the delta.
 - The dispatch rule appears in full and in the correct order.
 - Reading a whole transcript is explicitly prohibited, with the two-command alternative given.
 - `budget-check` verdict is `ok` or `near`, with the number recorded in the case that produced this skill.
+
+## Resolution
+
+Authored the centrepiece reflection protocol at [`skills/session-retro/SKILL.md`](../../skills/session-retro/SKILL.md), derived from upstream `.agents/skills/retro/SKILL.md` (ticket 006) rather than forked. Front-matter follows the skill template with `models: [deepseek-v4.1-flash]` and `origin: .agents/skills/retro`.
+
+What the skill adds over upstream `retro`:
+
+- **Raw-transcript entry path** — reading a whole transcript is explicitly prohibited; the two-command alternative is `uv run log-extract <transcript> --index` then `uv run log-extract <transcript> --slice S012`.
+- **Model-profile dimension** — every candidate is checked for context-size, parameter-class, or vendor tool-calling attribution against `MODEL-PROFILES.md`, keeping `unknown` rather than guessing.
+- **Instruction-budget dimension** — confirmed with `uv run budget-check <path> --verbose`, citing the subtraction test from `logs/instructions.md`.
+- **Dispatch step** — the full tool → skill → mode → none rule from ticket 017, stated inline so the reader does not need the map.
+- **Case output** — a `logs/NNNN-slug.md` copy of `templates/reflection.md` with `output:` and the artifact's acceptance checklist.
+
+Upstream `retro` categories (navigation, automated checks, coding standards, global AGENTS.md, tool economy, no-ops, information access), severity ordering, and the implementation-vs-review context-pressure insight are reused verbatim where they apply. Upstream `.agents/skills/retro/SKILL.md` is untouched.
+
+`budget-check` evidence (`uv run budget-check skills/session-retro/SKILL.md`):
+
+- ceiling 150, harness baseline 0: 18 instructions, total 18, headroom 132, verdict `ok`, tokens~1231.
+- ceiling 150, harness baseline 50: 18 instructions, total 68, headroom 82, verdict `ok`.
+
+The worked case that will exercise this skill is ticket 031 (`logs/0001-*`); the budget numbers above are recorded here until that case carries them.

@@ -70,6 +70,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Author the templates](tickets/022-author-templates.md): `templates/reflection.md`, `skill-template/SKILL.md`, `mode-template/MODE.md`, `scenario.md`; all four pass `budget-check` (`ok`).
 - [Rewrite README with Goals Roadmap and loop](tickets/023-rewrite-readme.md): six-section README — Goals, Roadmap, loop, directory map; planned artifacts linked via tickets.
 - [Seed MODEL-PROFILES.md](tickets/024-seed-model-profiles.md): one row seeded for deepseek-v4.1-flash (measured), two unmeasured placeholders; unknowns marked `unknown`.
+- [Author session-retro skill](tickets/025-author-session-retro.md): `skills/session-retro/SKILL.md` derived from upstream retro, adds log-extract entry, model-profile and budget dimensions, dispatch rule; budget-check ok (18 instructions).
 
 ## Not yet specified
 
