@@ -65,6 +65,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Dispatch rule and output field](tickets/017-dispatch-rule.md): tool → skill → mode → none, tested in that order, recorded per case.
 - [Done means a walkable demo](tickets/018-done-definition.md): all deliverables exist, case 0001 walks the loop, budget-check passes, README alone suffices.
 - [Research harness build vs reuse](tickets/019-research-harness-build-vs-reuse.md): build on LangGraph/LangChain + local Ollama models in a later effort; v0.1 stays manual and adapter-ready.
+- [Build tools/log-extract](tickets/020-build-log-extract.md): stdlib-only streaming segmenter/indexer with `--index` (272 lines on the 23k reference) and byte-exact `--slice`.
 
 ## Not yet specified
 
