@@ -1,14 +1,14 @@
 ---
 id: 038
 title: Exercise case 0001 replay
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: []
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-28
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -32,3 +32,30 @@ Acceptance:
 - [`logs/0001-mode-conflict-handoff.md`](../../logs/0001-mode-conflict-handoff.md) `## Open questions` and front-matter.
 - [`skills/eval-scenario-runner/SKILL.md`](../../skills/eval-scenario-runner/SKILL.md).
 - [`skills/mode-fit/SKILL.md`](../../skills/mode-fit/SKILL.md).
+
+## Resolution
+
+**Finding (2026-12-28): replay did not run — `replay: not_run`, `status: draft` stand in [`logs/0001-mode-conflict-handoff.md`](../../logs/0001-mode-conflict-handoff.md). The reason is recorded in the case per acceptance path (b); no run was faked.**
+
+### What was done
+
+- Checked all five seed scenarios under `scenarios/` (`create-endpoint`, `fix-bug`, `refactor-module`, `thread-config`, `write-test`) against case 0001 / `skills/mode-fit/SKILL.md`. None fits: each is a coding task in a mode with file-edit and CLI access, with code-outcome checks; none exercises a skill-vs-mode capability conflict or an Orchestrator-mode session. Per `skills/eval-scenario-runner/SKILL.md` step 13 and ticket 015, the mining rule adds scenarios only for `instruction_overload` or `tool_economy`; this case is `scope`, so no scenario was added.
+- Assessed replay feasibility against tickets 003 and 019 (manual/hybrid loop, no automated harness, no headless Zoo Code). A replay per `skills/eval-scenario-runner/SKILL.md` requires a clean interactive Zoo Code session on `deepseek-v4.1-flash` in Orchestrator mode with a skill requiring file/CLI access loaded and a user demanding continued work. That session cannot be produced in this authoring environment (Code mode, no model API); the committed fixture records the baseline failure, not a fresh run with the skill.
+- Ran the deterministic check that is available: `uv run budget-check skills/mode-fit/SKILL.md --verbose` → 9 instructions, overhead 0, total 9, headroom 141, ceiling 150, verdict `ok`, ~593 tokens — the checklist item "budget-check verdict is ok" passes.
+- Verified the cited evidence reproduces from the committed fixture: `uv run log-extract logs/fixtures/0001-cited-segments.md --index` → 1,760 lines, 423 segments, 84 tool calls, 83 results (1 error), 86 env blocks; `--slice S008` reproduces the conflict quote.
+- Recorded the result in the case: added `## Replay record` (scenario fit, environment reason, deterministic checks done, checklist items left unobserved, what a real replay requires) and updated `## Open questions`. Case front-matter left at `replay: not_run` / `status: draft` — the honest state, since `status: validated` is allowed only if a replay passed.
+
+### What was not done
+
+- No replay run was executed; no scenario was authored; no model-profile field was changed. Static wording conformance (skill states the checklist rules at L25–L29) is not claimed as a replay pass.
+- `issues/README.md` was not hand-edited (per ticket rules); it was regenerated with `uv run issues-index` after the close (`38 tickets (0 open, 38 closed)`). The map was not edited.
+
+### Evidence
+
+- `logs/0001-mode-conflict-handoff.md` `## Replay record` and `## Open questions`.
+- `scenarios/*.md` — five seed scenarios inspected; no `scope`/mode-fit scenario.
+- `skills/eval-scenario-runner/SKILL.md` steps 1–2, 7–9, 13.
+- `uv run budget-check skills/mode-fit/SKILL.md --verbose` → verdict `ok` (9 instructions, headroom 141).
+- `uv run log-extract logs/fixtures/0001-cited-segments.md --index` and `--slice S008`.
+- `issues/tickets/003-hybrid-harness-adapter-ready.md`, `issues/tickets/019-research-harness-build-vs-reuse.md`.
+- `git status --short` before close: `M issues/tickets/038-run-case-0001-replay.md` (claim) and `M logs/0001-mode-conflict-handoff.md` (replay record).

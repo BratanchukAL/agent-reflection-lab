@@ -83,11 +83,11 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md): `AGENTS.md` points at README, GLOSSARY, MODEL-PROFILES, the wayfinder map, and the `log-extract`/`budget-check` commands; budget-check ok (56 with baseline 50).
 - [Refresh README after v0.1 artifacts](tickets/036-refresh-readme-after-v0-1.md): README now presents all shipped artifacts as done; 77 links verified.
 - [Make worked case 0001 reproducible for a fresh reader](tickets/037-case-0001-reproducibility.md): committed redacted fixture `logs/fixtures/0001-cited-segments.md` keeps all segment ids and cited text verbatim.
+- [Exercise case 0001 replay](tickets/038-run-case-0001-replay.md): replay not run — no fitting scenario, manual harness; case 0001 records the reason and `replay: not_run` stays honest.
 
 ## Not yet specified
 
 - **Repeatability proof.** A second, independent worked case (from a different project or vendor) to prove the loop is not a one-off. Graduates only after case 0001 lands and we can see what the second case should stress.
-- **Follow-ups from ticket 032 verification.** Stale README, case 0001 transcript reproducibility, and replay not run — graduated to tickets 036 (README refresh), 037 (case reproducibility), 038 (replay).
 - **Contribution surface.** Whether `README.md` grows a "submit a case" section, issue templates for readers, or nothing at all. Depends on whether the README rewrite (ticket 023) makes the loop look inviting or forbidding.
 - **Distribution format.** Whether authored skills ship as a copyable directory, a packaged bundle, or upstream PRs into the superpowers set. Depends on how much the lab's skills diverge from their upstream seeds.
 - **Mode/skill coupling.** Whether `modes/` should reference skills by name in a machine-checkable way (a `skills:` list in mode front-matter) or just in prose. Depends on how many modes actually load skills (ticket 031).

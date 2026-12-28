@@ -10,7 +10,7 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 
 | id | ticket | type | claimed | question |
 |---|---|---|---|---|
-| 038 | [Exercise case 0001 replay](tickets/038-run-case-0001-replay.md) | task | unclaimed | Case 0001 records `replay: not_run` and `status: draft`; the lab's loop includes measuring the dispatched artifact via a scenario/replay (`skills/eval-scenario-runner/SKILL.md`). |
+| — | _none_ | — | — | — |
 
 ## Blocked — open, waiting
 
@@ -57,3 +57,4 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 - [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md): Updated `AGENTS.md` at repo root per the ticket's Content list and `skills/agent-md-authoring`: 30 lines, pointers only, English.
 - [Refresh README after v0.1 artifacts](tickets/036-refresh-readme-after-v0-1.md): Refreshed `README.md` (77 Markdown links, all resolve) so every shipped v0.1 artifact is presented as done and no stale "Planned / does not exist yet" claim…
 - [Make worked case 0001 reproducible for a fresh reader](tickets/037-case-0001-reproducibility.md): Chosen option: commit a reduced transcript fixture — `logs/fixtures/0001-cited-segments.md`, documented in `logs/fixtures/README.md` and linked from the case's…
+- [Exercise case 0001 replay](tickets/038-run-case-0001-replay.md): Finding (2026-12-28): replay did not run — `replay: not_run`, `status: draft` stand in `logs/0001-mode-conflict-handoff.md`. The reason is recorded in the case…
