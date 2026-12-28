@@ -1,14 +1,14 @@
 ---
 id: 029
 title: Author eval-scenario-runner skill and seed corpus
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: [022, 024]
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -44,3 +44,29 @@ Each scenario's `checks` must be observable yes/no statements (e.g. "the new rou
 - Every check in every scenario is answerable yes/no by a reviewer without judgement calls.
 - The adapter-ready constraints are listed.
 - No automation code is written.
+
+## Resolution
+
+Authored [`skills/eval-scenario-runner/SKILL.md`](skills/eval-scenario-runner/SKILL.md) from `templates/skill-template/SKILL.md` and seeded the scenario corpus under `scenarios/`. English only (ticket 014), no automation code written.
+
+**Skill** — front-matter `name: eval-scenario-runner`, `models: [deepseek-v4.1-flash]`, `origin: none`. Body covers the five required areas:
+
+1. **Running a scenario** — clean session, verbatim prompt, yes/no per check, scenario treated as an unedited control.
+2. **Recording a run** — result block appended to the scenario file or a `logs/NNNN-slug.md` case, with the `MODEL-PROFILES.md` profile key named in every result for cross-model comparison.
+3. **Interpreting results** — baseline first; a check that fails on the unmodified baseline is a broken scenario, not a finding; comparisons only within one model profile.
+4. **Adding a scenario** — mining rule from ticket 015 (`instruction_overload` / `tool_economy` failures earn a scenario), copy `templates/scenario.md`, checks must be observable yes/no, prompt names only the task.
+5. **Adapter-readiness** — constraints for a future LangGraph runner (ticket 003): stable `id` matching filename, explicit `model_profile` key, machine-checkable yes/no checks, single verbatim prompt block; automation explicitly not built.
+
+**Seed corpus** — five scenarios from `templates/scenario.md`, matching the ticket 015 seed tasks:
+
+1. [`scenarios/create-endpoint.md`](scenarios/create-endpoint.md) — add a new endpoint or function in an existing module.
+2. [`scenarios/write-test.md`](scenarios/write-test.md) — write a test for an existing function.
+3. [`scenarios/fix-bug.md`](scenarios/fix-bug.md) — fix a reported bug in a component.
+4. [`scenarios/refactor-module.md`](scenarios/refactor-module.md) — refactor without behaviour change.
+5. [`scenarios/thread-config.md`](scenarios/thread-config.md) — add a config option threaded through an existing path.
+
+Each scenario has `id`, `model_profile: deepseek-v4.1-flash`, `objective` in front-matter, then `Prompt`, `Setup`, four yes/no `Checks` (observable file/state criteria, no quality adjectives), and `Failure signals`.
+
+**Budget-check evidence** (`uv run budget-check skills/eval-scenario-runner/SKILL.md --verbose`):
+
+- ceiling 150, harness baseline 0; instructions 25, overhead 0, total 25, headroom 125, verdict `ok`, tokens ~1441.
