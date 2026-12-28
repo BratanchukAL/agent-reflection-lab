@@ -1,14 +1,14 @@
 ---
 id: 023
 title: Rewrite README with Goals Roadmap and loop
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: [022, 024]
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -40,3 +40,16 @@ The current `README.md` is ten lines: a title, one sentence, and a bare director
 - A reader who has never seen the repo can state what it does, what the five goals are, and the five loop steps, from the README alone.
 - Every linked path resolves.
 - The Goals section covers all five goals above.
+
+## Resolution
+
+Rewrote [`README.md`](README.md) as the repository's public face, 54 lines, with the six required sections:
+
+1. **What this is** — one paragraph: the lab turns session logs and edge cases into reusable skills, modes, and tools.
+2. **Goals** — all five goals from the ticket, translated and tightened.
+3. **Roadmap** — an ordered table marking done vs planned: reflection case schema (`templates/reflection.md`), deterministic tools (`tools/README.md`, `utils/src/agent_reflection_lab/`), and seeded `MODEL-PROFILES.md` done; starter skill set (tickets 025–029), starter mode set (ticket 030), model-portability tagging (ticket 028), and seed scenario corpus (ticket 029) marked planned; LangGraph harness decision surveyed in ticket 019 and deferred, v0.1 stays manual and adapter-ready; worked case 0001 planned (ticket 031).
+4. **How the loop works** — the five steps (capture transcript → `uv run log-extract --index` / `--slice` → fill `templates/reflection.md` → dispatch tool/skill/mode/none with `uv run budget-check` → measure with scenario playbooks from `templates/scenario.md`).
+5. **Directory map** — the ticket 011 boundary stated explicitly: `.agents/skills/` is upstream vendor copy, never edited; `skills/` is the lab's output; `modes/`, `templates/`, `tools/`, `logs/`, `issues/` are lab-owned. Directories that do not exist yet (`skills/`, `modes/`, `scenarios/`) are marked as such in prose, not linked.
+6. **Where things live** — links to `MODEL-PROFILES.md`, `issues/wayfinder-map.md`, `templates/reflection.md`, `AGENTS.md`.
+
+Verification: 44 Markdown links, all resolve to existing paths; 54 lines (under the ~120 budget). No badges, marketing tone, or effort estimates.
