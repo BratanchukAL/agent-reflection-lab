@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Utilities for turning agent session logs into reusable skills, modes, and tools."
 readme = "README.md"
 authors = [
-    { name = "Bratanchuk Alexey", email = "alexeybratanchuk@cps.ai" }
+    { name = "Alexey Bratanchuk", email = "bratanchuk.al.work@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = []
