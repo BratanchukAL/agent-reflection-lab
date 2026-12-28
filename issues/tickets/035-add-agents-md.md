@@ -1,14 +1,14 @@
 ---
 id: 035
 title: Add repo AGENTS.md navigation pointer
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: [023, 034]
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -37,3 +37,18 @@ Write a root `AGENTS.md` per the guidance in `skills/agent-md-authoring` — whi
 - It carries the logs rule and the directory boundaries.
 - Every pointer resolves.
 - `budget-check` reports `ok`.
+
+## Resolution
+
+Updated [`AGENTS.md`](../../AGENTS.md) at repo root per the ticket's Content list and `skills/agent-md-authoring`: 30 lines, pointers only, English.
+
+- **What this repo is:** one-line purpose plus a link to [`README.md`](../../README.md).
+- **Transcripts rule:** `logs/` is never read whole; run `uv run log-extract <transcript> --index` for the outline, then `--slice S012` for one segment.
+- **Directory boundaries:** `.agents/skills/` vendor read-only, `skills/`/`modes/`/`templates/` lab output, `issues/` local tracker (generated `issues/README.md`, never hand-edited), `logs/` raw inputs, `tools/` schemas, `utils/src/` Python via `uv`.
+- **Where to look:** pointers to [`README.md`](../../README.md), [`GLOSSARY.md`](../../GLOSSARY.md), [`MODEL-PROFILES.md`](../../MODEL-PROFILES.md), [`issues/wayfinder-map.md`](../../issues/wayfinder-map.md).
+- **How to check work:** `uv run budget-check <file>` plus `uv` and English-artifact rules.
+
+**Evidence (2026-12-28):**
+
+- `uv run budget-check AGENTS.md --baseline 50 --verbose` → `AGENTS.md — ok (total 56, headroom 94, ceiling 150)`, 6 counted instructions, harness baseline 50.
+- `AGENTS.md` is 30 lines; every pointer resolves to an existing file at repo root or under `issues/`.

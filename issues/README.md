@@ -10,7 +10,7 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 
 | id | ticket | type | claimed | question |
 |---|---|---|---|---|
-| 035 | [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md) | task | unclaimed | The repository has no root steering file, so an agent working here starts blind: it does not know that `.agents/skills/` is vendor-owned, that `skills/` is output, that `logs/` holds raw transcripts that must never be read whole, or that the map lives under `issues/`. |
+| — | _none_ | — | — | — |
 
 ## Blocked — open, waiting
 
@@ -54,3 +54,4 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 - [Verify the walkable demo](tickets/032-verify-walkable-demo.md): Verified 2026-12-28 against the generated deliverables from tickets 020–031. Result: Condition 1 PASS, Condition 2 FAIL (partial), Condition 3 PASS, Condition…
 - [Generate issues README index](tickets/033-generate-issues-index.md): Chose the script option: `issues-index`, a stdlib-only module at `utils/src/agent_reflection_lab/issues_index.py`, wired as a `uv` console script in…
 - [Write GLOSSARY.md for the lab](tickets/034-write-glossary.md): Created `GLOSSARY.md` at repo root with 12 terms defined in one or two sentences each, grounded in the repository's actual artifacts and closed decisions (002…
+- [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md): Updated `AGENTS.md` at repo root per the ticket's Content list and `skills/agent-md-authoring`: 30 lines, pointers only, English.

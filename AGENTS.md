@@ -1,12 +1,10 @@
 # Agent Reflection Lab
 
-Turns AI-agent session logs and edge cases into reusable skills, modes, and tools.
+Turns AI-agent session logs and edge cases into reusable skills, modes, and tools. See [`README.md`](README.md).
 
 ## Transcripts: index, then slice
 
-`logs/` transcripts are huge. Read one through `log-extract`:
-1. `uv run log-extract <transcript> --index` — read the outline.
-2. `uv run log-extract <transcript> --slice S012` — pull one segment.
+`logs/` transcripts are huge. Never read one whole; use `log-extract`: `uv run log-extract <transcript> --index` for the outline, then `--slice S012` for one segment.
 
 ## Directory boundaries
 
@@ -20,11 +18,13 @@ Turns AI-agent session logs and edge cases into reusable skills, modes, and tool
 ## Where to look
 
 - [`README.md`](README.md) — what this is, goals, the loop.
+- [`GLOSSARY.md`](GLOSSARY.md) — shared vocabulary; one term, one meaning.
+- [`MODEL-PROFILES.md`](MODEL-PROFILES.md) — model behaviour record; `unknown` is never guessed.
 - [`issues/wayfinder-map.md`](issues/wayfinder-map.md) — destination, decisions, scope.
-- [`tools/`](tools/) — schemas for `log-extract` and `budget-check`.
 
 ## How to work
 
-- Run Python through `uv` (e.g. `uv run log-extract …`, `uv run budget-check …`); use the project environment, not system `python`/`pip`.
+- Run Python through `uv` (project env, not system `python`/`pip`).
+- Check any artifact's instruction budget with `uv run budget-check <file>`.
 - Put throwaway verification scripts in `./tmp`.
 - Keep committed artifacts in English; Russian is for raw `logs/` inputs and chat.
