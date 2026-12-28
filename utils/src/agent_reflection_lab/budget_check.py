@@ -13,8 +13,9 @@ Usage:
 
 Options:
     --ceiling N       instruction ceiling (default 150)
-    --baseline N      harness overhead floor (default 50, the approximate
-                      Claude Code baseline from logs/instructions.md)
+    --baseline N      harness overhead floor (default 0; pass 50 to include
+                      the approximate Claude Code baseline from
+                      logs/instructions.md)
     --agents PATH     project-level AGENTS.md / CLAUDE.md whose instructions
                       are added to the overhead
     --verbose         list every line counted as an instruction
@@ -167,8 +168,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--baseline",
         type=int,
-        default=50,
-        help="harness overhead floor (default 50, approximate Claude Code baseline)",
+        default=0,
+        help="harness overhead floor (default 0)",
     )
     parser.add_argument(
         "--agents",
@@ -201,8 +202,8 @@ def main(argv: list[str] | None = None) -> int:
           + (f" | agents {args.agents}" if args.agents else "")
           + f" | total overhead {overhead}")
     print()
-    print("| file | instructions | overhead | total | headroom | verdict | tokens~ |")
-    print("|---|---|---|---|---|---|---|")
+    print("| file | instructions | overhead | total | headroom | ceiling | verdict | tokens~ |")
+    print("|---|---|---|---|---|---|---|---|")
     rows = []
     for path in files:
         counted, tokens = count_file(path)
@@ -213,7 +214,10 @@ def main(argv: list[str] | None = None) -> int:
         if verdict == "over":
             any_over = True
         rows.append((path, counted, instructions, total, headroom, verdict, tokens))
-        print(f"| {path} | {instructions} | {overhead} | {total} | {headroom} | {verdict} | {tokens} |")
+        print(
+            f"| {path} | {instructions} | {overhead} | {total} | {headroom} "
+            f"| {args.ceiling} | {verdict} | {tokens} |"
+        )
 
     for path, counted, _instructions, total, headroom, verdict, _tokens in rows:
         print()
