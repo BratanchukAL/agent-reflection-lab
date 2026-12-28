@@ -10,7 +10,9 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 
 | id | ticket | type | claimed | question |
 |---|---|---|---|---|
-| — | _none_ | — | — | — |
+| 036 | [Refresh README after v0.1 artifacts](tickets/036-refresh-readme-after-v0-1.md) | task | unclaimed | README's Roadmap and Directory map still mark `skills/`, `modes/`, `scenarios/`, worked case 0001, and tickets 025–031 as Planned / "does not exist yet", but those artifacts now exist and those tickets are closed. |
+| 037 | [Make worked case 0001 reproducible for a fresh reader](tickets/037-case-0001-reproducibility.md) | task | unclaimed | `logs/0001-mode-conflict-handoff.md` cites segments from `logs/roo_task_dec-13-2026_2-44-15-pm.md`, but `logs/.gitignore` ignores `roo*.md`, so the transcript is absent from a fresh clone. |
+| 038 | [Exercise case 0001 replay](tickets/038-run-case-0001-replay.md) | task | unclaimed | Case 0001 records `replay: not_run` and `status: draft`; the lab's loop includes measuring the dispatched artifact via a scenario/replay (`skills/eval-scenario-runner/SKILL.md`). |
 
 ## Blocked — open, waiting
 

@@ -85,6 +85,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 ## Not yet specified
 
 - **Repeatability proof.** A second, independent worked case (from a different project or vendor) to prove the loop is not a one-off. Graduates only after case 0001 lands and we can see what the second case should stress.
+- **Follow-ups from ticket 032 verification.** Stale README, case 0001 transcript reproducibility, and replay not run — graduated to tickets 036 (README refresh), 037 (case reproducibility), 038 (replay).
 - **Contribution surface.** Whether `README.md` grows a "submit a case" section, issue templates for readers, or nothing at all. Depends on whether the README rewrite (ticket 023) makes the loop look inviting or forbidding.
 - **Distribution format.** Whether authored skills ship as a copyable directory, a packaged bundle, or upstream PRs into the superpowers set. Depends on how much the lab's skills diverge from their upstream seeds.
 - **Mode/skill coupling.** Whether `modes/` should reference skills by name in a machine-checkable way (a `skills:` list in mode front-matter) or just in prose. Depends on how many modes actually load skills (ticket 031).
