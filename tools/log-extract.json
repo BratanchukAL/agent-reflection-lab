@@ -1,0 +1,27 @@
+{
+  "name": "log-extract",
+  "description": "Read a large session transcript by index, then slice only needed segments. Run `uv run log-extract`.",
+  "command": "uv run log-extract",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path to the raw transcript Markdown file."
+      },
+      "index": {
+        "type": "boolean",
+        "description": "Print the compact outline first; choose segments from it."
+      },
+      "slice": {
+        "type": "string",
+        "description": "Segment id such as S012; prints that segment's source lines exactly."
+      }
+    },
+    "required": ["path"],
+    "oneOf": [
+      { "required": ["index"] },
+      { "required": ["slice"] }
+    ]
+  }
+}

@@ -5,8 +5,9 @@ Standard library only. No judgement: this script chunks, indexes, and counts
 signals so a reflection pass can read an outline instead of a 20k+ line file.
 
 Usage:
-    python tools/log-extract <transcript.md> --index
-    python tools/log-extract <transcript.md> --slice S012
+    uv run log-extract <transcript.md> --index
+    uv run log-extract <transcript.md> --slice S012
+    python -m agent_reflection_lab.log_extract <transcript.md> --index
 
 Heuristics (deliberately approximate and documented so nobody mistakes them
 for a tokenizer or a parser):

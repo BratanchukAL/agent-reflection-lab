@@ -1,0 +1,23 @@
+[project]
+name = "agent-reflection-lab"
+version = "0.1.0"
+description = "Utilities for turning agent session logs into reusable skills, modes, and tools."
+readme = "README.md"
+authors = [
+    { name = "Bratanchuk Alexey", email = "alexeybratanchuk@cps.ai" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+agent-reflection-lab = "agent_reflection_lab:main"
+budget-check = "agent_reflection_lab.budget_check:main"
+log-extract = "agent_reflection_lab.log_extract:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "utils/src"
+module-name = "agent_reflection_lab"

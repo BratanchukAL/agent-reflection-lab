@@ -5,7 +5,8 @@ Standard library only. Measures, reports, and exits with a verdict; never
 rewrites files.
 
 Usage:
-    python tools/budget-check <path> [options]
+    uv run budget-check <path> [options]
+    python -m agent_reflection_lab.budget_check <path> [options]
 
     <path>            a SKILL.md, a mode Markdown file, or a directory of them
                       (every *.md under the directory, recursively).

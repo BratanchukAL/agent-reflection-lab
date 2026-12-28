@@ -1,0 +1,31 @@
+{
+  "name": "budget-check",
+  "description": "Measure instruction budget for a skill, mode, or directory and report ok/near/over. Run `uv run budget-check`.",
+  "command": "uv run budget-check",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "A SKILL.md, a mode Markdown file, or a directory of them."
+      },
+      "ceiling": {
+        "type": "integer",
+        "description": "Instruction ceiling (default 150)."
+      },
+      "baseline": {
+        "type": "integer",
+        "description": "Harness overhead floor (default 50)."
+      },
+      "agents": {
+        "type": "string",
+        "description": "Optional AGENTS.md or CLAUDE.md path added to overhead."
+      },
+      "verbose": {
+        "type": "boolean",
+        "description": "List every line counted as an instruction."
+      }
+    },
+    "required": ["path"]
+  }
+}
