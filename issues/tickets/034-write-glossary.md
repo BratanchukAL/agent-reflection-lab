@@ -1,14 +1,14 @@
 ---
 id: 034
 title: Write GLOSSARY.md for the lab
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: []
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -40,3 +40,12 @@ If a term turns out to have two meanings in the repository (frontier does), eith
 - Every term above is defined in one or two sentences.
 - No definition contains implementation detail or file paths beyond a name.
 - The README and `skills/session-retro` use the terms consistently with this file.
+
+## Resolution
+
+Created [`GLOSSARY.md`](../../GLOSSARY.md) at repo root with 12 terms defined in one or two sentences each, grounded in the repository's actual artifacts and closed decisions (002, 003, 004, 007, 009, 013, 017, 018).
+
+- Terms defined: skill, upstream skill, mode, tool, reflection, case, dispatch, model profile, scenario, frontier, instruction budget, worked case.
+- **Frontier disambiguation:** defined only as the tracker's open + unblocked + unassigned ticket set; the `param_class` `frontier` value is treated under model profile, and the "point of struggle" session sense is not used here. No word is defined twice.
+- Verified the README and `skills/session-retro` use the terms consistently with the glossary; no source renames were required.
+- Term count: 12.

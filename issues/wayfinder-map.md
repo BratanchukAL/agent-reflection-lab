@@ -79,6 +79,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Produce worked case 0001](tickets/031-produce-worked-case-0001.md): `logs/0001-mode-conflict-handoff.md` from the roo transcript; dispatch `output: skill` → `skills/mode-fit/SKILL.md`; budget-check ok (9 instructions).
 - [Verify the walkable demo](tickets/032-verify-walkable-demo.md): inventory and budget PASS; README sufficiency and case reproducibility FAIL — stale README, gitignored transcript, replay not run.
 - [Generate issues README index](tickets/033-generate-issues-index.md): `uv run issues-index` (`utils/src/agent_reflection_lab/issues_index.py`) regenerates `issues/README.md` from ticket front-matter.
+- [Write GLOSSARY.md for the lab](tickets/034-write-glossary.md): root `GLOSSARY.md` defines 12 terms (skill, mode, tool, case, dispatch, frontier, etc.) from repo usage.
 
 ## Not yet specified
 

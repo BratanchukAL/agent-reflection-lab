@@ -10,13 +10,13 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 
 | id | ticket | type | claimed | question |
 |---|---|---|---|---|
-| 034 | [Write GLOSSARY.md for the lab](tickets/034-write-glossary.md) | task | unclaimed | The lab's vocabulary is currently implicit and partly overloaded: "skill" means three different things depending on whether it is upstream, derived, or planned; "mode", "tool", "case", "reflection", "profile", and "scenario" each carry unstated boundaries. |
+| 035 | [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md) | task | unclaimed | The repository has no root steering file, so an agent working here starts blind: it does not know that `.agents/skills/` is vendor-owned, that `skills/` is output, that `logs/` holds raw transcripts that must never be read whole, or that the map lives under `issues/`. |
 
 ## Blocked — open, waiting
 
 | id | ticket | waits on |
 |---|---|---|
-| 035 | [Add repo AGENTS.md navigation pointer](tickets/035-add-agents-md.md) | Write GLOSSARY.md for the lab |
+| — | _none_ | — |
 
 ## Closed — decisions so far
 
@@ -53,3 +53,4 @@ Generated file. Do not edit by hand; regenerate from ticket front-matter with `u
 - [Produce worked case 0001](tickets/031-produce-worked-case-0001.md): Worked case 0001 produced end-to-end from the only archived transcript in `logs/`, `logs/roo_task_dec-13-2026_2-44-15-pm.md` (`ai-legal-assistant`, Zoo Code…
 - [Verify the walkable demo](tickets/032-verify-walkable-demo.md): Verified 2026-12-28 against the generated deliverables from tickets 020–031. Result: Condition 1 PASS, Condition 2 FAIL (partial), Condition 3 PASS, Condition…
 - [Generate issues README index](tickets/033-generate-issues-index.md): Chose the script option: `issues-index`, a stdlib-only module at `utils/src/agent_reflection_lab/issues_index.py`, wired as a `uv` console script in…
+- [Write GLOSSARY.md for the lab](tickets/034-write-glossary.md): Created `GLOSSARY.md` at repo root with 12 terms defined in one or two sentences each, grounded in the repository's actual artifacts and closed decisions (002…
