@@ -1,0 +1,15 @@
+{
+  "name": "issues-index",
+  "description": "Regenerate issues/README.md from ticket front-matter (frontier, blocked, closed). Run `uv run issues-index`.",
+  "command": "uv run issues-index",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "issues_dir": {
+        "type": "string",
+        "description": "Path to the tracker directory containing tickets/ and wayfinder-map.md (default: issues)."
+      }
+    },
+    "required": []
+  }
+}

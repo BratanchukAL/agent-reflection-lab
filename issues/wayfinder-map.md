@@ -78,6 +78,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Author the four modes](tickets/030-author-modes.md): `modes/{research,architect,reviewer,debugger}/MODE.md` follow the mode template; budget-check ok (5–7 instructions each).
 - [Produce worked case 0001](tickets/031-produce-worked-case-0001.md): `logs/0001-mode-conflict-handoff.md` from the roo transcript; dispatch `output: skill` → `skills/mode-fit/SKILL.md`; budget-check ok (9 instructions).
 - [Verify the walkable demo](tickets/032-verify-walkable-demo.md): inventory and budget PASS; README sufficiency and case reproducibility FAIL — stale README, gitignored transcript, replay not run.
+- [Generate issues README index](tickets/033-generate-issues-index.md): `uv run issues-index` (`utils/src/agent_reflection_lab/issues_index.py`) regenerates `issues/README.md` from ticket front-matter.
 
 ## Not yet specified
 

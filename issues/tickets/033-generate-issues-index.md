@@ -1,14 +1,14 @@
 ---
 id: 033
 title: Generate issues README index
-status: open
+status: closed
 type: task
 label: wayfinder:task
 parent: map
 blocked_by: []
-assignee: null
+assignee: alexeybratanchuk
 created: 2026-12-13
-closed: null
+closed: 2026-12-28
 ---
 
 ## Question
@@ -34,3 +34,17 @@ Note: if a script is chosen, it counts as tooling the task required, which is wi
 - Blocked entries name what blocks them.
 - The generation rule is stated in the file.
 - Regenerating produces identical output when nothing changed.
+
+## Resolution
+
+Chose the script option: `issues-index`, a stdlib-only module at `utils/src/agent_reflection_lab/issues_index.py`, wired as a `uv` console script in `pyproject.toml` alongside `log-extract` and `budget-check`.
+
+**Regeneration command:** `uv run issues-index` (optional `--issues-dir`, default `issues`). It reads every `issues/tickets/*.md` front-matter block, derives the open/blocked/closed split from `blocked_by` status, and rewrites `issues/README.md` deterministically.
+
+**Sections produced:** header (map link + one-sentence destination + generated notice naming the command), **Frontier** (open unblocked, sorted by id, with id, ticket link, type, claim state, one-line question), **Blocked** (open with unmet `blocked_by`, waits-on named by ticket title), **Closed** (one line per closed ticket: title, first-sentence gist of its `## Resolution`, link). The first line is the `<!-- generated: ... -->` marker.
+
+**Evidence (2026-12-28):**
+
+- `uv run issues-index` -> `Wrote issues\README.md: 35 tickets (2 open, 33 closed)` after closing this ticket (before closing: `3 open, 32 closed`); re-running produced identical bytes (`deterministic: True`, SHA-256 unchanged across two runs).
+- Generated index lists 034 in Frontier (unclaimed), 035 in Blocked waiting on "Write GLOSSARY.md for the lab" (title, not id), and all 33 closed tickets with title, resolution gist, and link.
+- `issues/README.md` was written only by the generator, not hand-edited.

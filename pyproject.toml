@@ -12,6 +12,7 @@ dependencies = []
 [project.scripts]
 agent-reflection-lab = "agent_reflection_lab:main"
 budget-check = "agent_reflection_lab.budget_check:main"
+issues-index = "agent_reflection_lab.issues_index:main"
 log-extract = "agent_reflection_lab.log_extract:main"
 
 [build-system]
