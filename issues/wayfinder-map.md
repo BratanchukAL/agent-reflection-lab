@@ -75,6 +75,7 @@ A case that produces an artifact must record `output: tool|skill|mode|none` so t
 - [Author agent-md-authoring skill](tickets/027-author-agent-md-authoring.md): `skills/agent-md-authoring/SKILL.md` covers steering-file principles, the navigation-pointer pattern, and the five-check review; budget-check ok (23 instructions).
 - [Author skill-portability skill](tickets/028-author-skill-portability.md): `skills/skill-portability/SKILL.md` explains the `models:` tag and safe degradation; budget-check ok (13 instructions).
 - [Author eval-scenario-runner skill and seed corpus](tickets/029-author-eval-scenario-runner.md): `skills/eval-scenario-runner/SKILL.md` plus five seed scenarios under `scenarios/`; budget-check ok (25 instructions).
+- [Author the four modes](tickets/030-author-modes.md): `modes/{research,architect,reviewer,debugger}/MODE.md` follow the mode template; budget-check ok (5–7 instructions each).
 
 ## Not yet specified
 
